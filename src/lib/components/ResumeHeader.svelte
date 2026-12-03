@@ -2,6 +2,11 @@
   import Icon from './Icon.svelte';
 
   let { profile, contacts } = $props();
+
+  // On paper a link label is useless, so print shows the address itself.
+  /** @param {string} href */
+  const printable = (href) =>
+    href.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 </script>
 
 <header>
@@ -14,7 +19,8 @@
       <li>
         <a href={contact.href} target={contact.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
           <Icon name={contact.icon} size={16} />
-          <span>{contact.label}</span>
+          <span class="screen-only">{contact.label}</span>
+          <span class="print-only">{printable(contact.href)}</span>
         </a>
       </li>
     {/each}
@@ -72,5 +78,19 @@
 
   .contacts a:hover {
     color: var(--color-accent);
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  @media print {
+    .screen-only {
+      display: none;
+    }
+
+    .print-only {
+      display: inline;
+    }
   }
 </style>

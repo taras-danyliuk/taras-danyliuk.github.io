@@ -26,10 +26,13 @@
   .item {
     display: grid;
     grid-template-columns: var(--period-width) minmax(0, 1fr);
+    break-inside: avoid;
   }
 
+  /* Indent so the timeline marker isn't clipped at the column edge. */
   .stacked {
     grid-template-columns: minmax(0, 1fr);
+    margin-left: 4px;
   }
 
   .period {

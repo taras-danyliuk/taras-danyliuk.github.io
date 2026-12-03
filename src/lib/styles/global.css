@@ -51,4 +51,20 @@ a:hover {
   html {
     color-scheme: light;
   }
+
+  /* Keep timeline dots and tag outlines; browsers drop backgrounds by default. */
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* Never leave a section title alone at the bottom of a page. */
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }

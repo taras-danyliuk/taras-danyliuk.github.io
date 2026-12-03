@@ -22,13 +22,16 @@
   <Header {profile} {contacts} />
   <img class="photo" src={profile.photo} alt={profile.name} />
 
-  <div class="main-column">
+  <div class="experience">
     <Section title="Experience">
       {#each experience as job}
         <TimelineItem period={job.period} title={job.company} subtitle={job.role} />
       {/each}
     </Section>
+  </div>
 
+  <!-- Its own grid area so print can give it the full page width. -->
+  <div class="project-list">
     <Section title="Projects">
       <div class="projects">
         {#each projects as project, i}
@@ -70,8 +73,9 @@
     display: grid;
     grid-template-columns: var(--main-column) var(--side-column);
     grid-template-areas:
-      'header photo'
-      'main   aside';
+      'header     photo'
+      'experience aside'
+      'projects   aside';
     column-gap: var(--column-gap);
     max-width: var(--page-max-width);
     margin: 0 auto;
@@ -82,8 +86,12 @@
     align-self: end;
   }
 
-  .main-column {
-    grid-area: main;
+  .experience {
+    grid-area: experience;
+  }
+
+  .project-list {
+    grid-area: projects;
   }
 
   aside {
@@ -155,13 +163,14 @@
     border-radius: 2px;
   }
 
-  @media (max-width: 750px) {
+  @media screen and (max-width: 750px) {
     .layout {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
         'photo'
         'header'
-        'main'
+        'experience'
+        'projects'
         'aside';
     }
 
@@ -176,6 +185,52 @@
   }
 
   @media print {
+    /* Experience beside skills and education, then projects across the full width. */
+    .layout {
+      grid-template-areas:
+        'header     photo'
+        'experience aside'
+        'projects   projects';
+    }
+
+    .photo {
+      width: var(--photo-size-print);
+      justify-self: end;
+    }
+
+    /* Stretch the experience timeline to the height of the skills column beside it. */
+    .experience {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .experience > :global(section) {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .experience :global(.item) {
+      flex: 1;
+    }
+
+    .experience :global(.item:last-child) {
+      flex: 0 0 auto;
+    }
+
+    .experience :global(h3) {
+      font-size: 1.25rem;
+    }
+
+    .experience :global(.body p),
+    .experience :global(.period) {
+      font-size: var(--text-base);
+    }
+
+    .skill-group {
+      break-inside: avoid;
+    }
+
     .collapsed {
       display: block;
     }

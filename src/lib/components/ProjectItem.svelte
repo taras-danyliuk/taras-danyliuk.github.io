@@ -21,6 +21,7 @@
   article {
     display: grid;
     grid-template-columns: var(--period-width) minmax(0, 1fr);
+    break-inside: avoid;
   }
 
   .period {
@@ -55,7 +56,7 @@
   }
 
   /* Narrow screens: put the dates above the project instead of beside it. */
-  @media (max-width: 750px) {
+  @media screen and (max-width: 750px) {
     article {
       grid-template-columns: minmax(0, 1fr);
     }

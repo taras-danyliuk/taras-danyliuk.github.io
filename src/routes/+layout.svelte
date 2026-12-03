@@ -24,6 +24,16 @@
 		min-height: calc(100dvh - 2 * var(--page-padding));
 	}
 
+	@media print {
+		/* Page top/bottom margin, repeated on every printed page (see @page in theme.css). */
+		.app {
+			min-height: 0;
+			padding: var(--print-margin-y) 0;
+			box-decoration-break: clone;
+			-webkit-box-decoration-break: clone;
+		}
+	}
+
 	main {
 		flex: 1;
 		display: flex;

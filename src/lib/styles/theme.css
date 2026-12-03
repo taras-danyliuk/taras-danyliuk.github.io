@@ -52,7 +52,7 @@
 }
 
 /* Keep in sync with the 750px breakpoint used in component styles. */
-@media (max-width: 750px) {
+@media screen and (max-width: 750px) {
   :root {
     --name-size: 2.5rem;
     --home-title-size: 2.25rem;
@@ -62,14 +62,39 @@
   }
 }
 
+/*
+ * Print: black on white, A4, two columns like the desktop layout.
+ * The root font size is smaller, so every rem-based size scales down with it.
+ */
+/*
+ * No top/bottom page margin: browsers print their own header and footer
+ * (page title, URL, date) in that space, so with none they print nothing.
+ * The vertical spacing is added back by --print-margin-y in +layout.svelte.
+ */
+@page {
+  size: A4;
+  margin: 0 14mm;
+}
+
 @media print {
   :root {
+    font-size: 9pt;
+
     --color-bg: #fff;
     --color-border: #d4d4d8;
     --color-text: #000;
     --color-text-muted: #333;
     --color-text-faint: #666;
     --color-accent: #000;
+
+    --name-size: 2.75rem;
+    --line-height: 1.45;
     --page-padding: 0;
+    --print-margin-y: 12mm;
+    --column-gap: 7mm;
+    --photo-size-print: 34mm;
+    --section-gap: 1.75rem;
+    --space-6: 1rem;
+    --space-8: 1.25rem;
   }
 }
