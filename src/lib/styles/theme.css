@@ -1,0 +1,75 @@
+/*
+ * Design tokens. A visual refresh should mostly be a matter of editing
+ * the values below; components reference these variables, not raw values.
+ */
+:root {
+  /* Colors. The accent is used sparingly: links on hover, the role line,
+     the current-job marker, the projects toggle and focus outlines. */
+  --color-bg: #111113;
+  --color-border: #2a2a2e;
+  --color-text: #ededed;
+  --color-text-muted: #a1a1aa;
+  --color-text-faint: #71717a;
+  --color-accent: #7ee0a1;
+  /* Softer accent for outlines that repeat many times, like core skill tags. */
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 50%, var(--color-border));
+
+  /* Typography. Fonts are loaded in index.html. */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --name-size: 3.75rem;
+  --home-title-size: 3.5rem;
+  --line-height: 1.6;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-black: 800;
+
+  /* Layout */
+  --page-max-width: 1100px;
+  --page-padding: 3rem;
+  --column-gap: 4rem;
+  --main-column: minmax(0, 2fr);
+  --side-column: minmax(0, 1fr);
+  --period-width: 9.5rem;
+  --photo-size-mobile: 96px;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --section-gap: 3.5rem;
+
+  /* Shape and motion */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --transition: 150ms ease;
+}
+
+/* Keep in sync with the 750px breakpoint used in component styles. */
+@media (max-width: 750px) {
+  :root {
+    --name-size: 2.5rem;
+    --home-title-size: 2.25rem;
+    --page-padding: 1.25rem;
+    --period-width: 7.75rem;
+    --section-gap: 2.5rem;
+  }
+}
+
+@media print {
+  :root {
+    --color-bg: #fff;
+    --color-border: #d4d4d8;
+    --color-text: #000;
+    --color-text-muted: #333;
+    --color-text-faint: #666;
+    --color-accent: #000;
+    --page-padding: 0;
+  }
+}

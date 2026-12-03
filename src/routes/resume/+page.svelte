@@ -1,121 +1,187 @@
 <script>
-	import Row from "../../components/Row.svelte";
-	import Col from "../../components/Col.svelte";
+  import { profile, experience, projects, education, skills, contacts } from '#lib/data/cv.js';
 
-	import Experience from "../../components/Experience.svelte";
-	import Projects from "../../components/Projects.svelte";
-	import Education from "../../components/Education.svelte";
-	import Skills from "../../components/Skills.svelte";
-	import Contacts from "../../components/Contacts.svelte";
+  import Header from '#lib/components/ResumeHeader.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import TimelineItem from '#lib/components/TimelineItem.svelte';
+  import ProjectItem from '#lib/components/ProjectItem.svelte';
+  import Tags from '#lib/components/Tags.svelte';
 
-	import profile from '$lib/images/profile_image.jpg';
+  // How many projects show before the "earlier projects" toggle. Print always shows all.
+  const VISIBLE_PROJECTS = 4;
+  const hiddenCount = projects.length - VISIBLE_PROJECTS;
 
-	export const years = new Date().getFullYear() - 2015;
+  let showAllProjects = $state(false);
 </script>
 
 <svelte:head>
-	<title>Resume Taras Danyliuk</title>
+  <title>Resume - Taras Danyliuk</title>
 </svelte:head>
 
-<main>
-	<Row>
-		<Col span={16}>
-			<div class="header">
-				<h2>
-					JS
-					<br/>
-					Developer
-				</h2>
-				<h1>Taras Danyliuk</h1>
-			</div>
-		</Col>
+<div class="layout">
+  <Header {profile} {contacts} />
+  <img class="photo" src={profile.photo} alt={profile.name} />
 
-		<Col span={8}>
-			<img src={profile} alt="Taras Danyliuk"/>
-		</Col>
-	</Row>
+  <div class="main-column">
+    <Section title="Experience">
+      {#each experience as job}
+        <TimelineItem period={job.period} title={job.company} subtitle={job.role} />
+      {/each}
+    </Section>
 
-	<Row>
-		<Col span={16}>
-			<h3 class="section-title">Summary</h3>
-			<p>{years} years of commercial experience in software development. Experience in leading teams, mentoring engineers and software architecture.</p>
+    <Section title="Projects">
+      <div class="projects">
+        {#each projects as project, i}
+          <div class:collapsed={!showAllProjects && i >= VISIBLE_PROJECTS}>
+            <ProjectItem {project} />
+          </div>
+        {/each}
+      </div>
 
-			<Experience/>
-			<Projects/>
-			<Education/>
-		</Col>
+      {#if hiddenCount > 0}
+        <button class="toggle" onclick={() => (showAllProjects = !showAllProjects)}>
+          {showAllProjects ? 'Show fewer projects' : `Show ${hiddenCount} earlier projects`}
+        </button>
+      {/if}
+    </Section>
+  </div>
 
-		<Col span={8}>
-			<Skills/>
-			<Contacts/>
-		</Col>
-	</Row>
-</main>
+  <aside>
+    <Section title="Skills">
+      {#each skills as { group, items }}
+        <div class="skill-group">
+          <p class="skill-group-name">{group}</p>
+          <Tags {items} />
+        </div>
+      {/each}
+      <p class="legend"><span class="swatch"></span> Core stack</p>
+    </Section>
+
+    <Section title="Education">
+      {#each education as degree}
+        <TimelineItem stacked period={degree.period} title={degree.degree} subtitle={degree.institution} />
+      {/each}
+    </Section>
+  </aside>
+</div>
 
 <style>
-	main {
-		padding: 4rem 0;
-	}
-	.header {
-		align-self: flex-start;
-	}
+  .layout {
+    display: grid;
+    grid-template-columns: var(--main-column) var(--side-column);
+    grid-template-areas:
+      'header photo'
+      'main   aside';
+    column-gap: var(--column-gap);
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+  }
 
-	img {
-		width: 100%;
-		align-self: flex-end;
-	}
+  .layout > :global(header) {
+    grid-area: header;
+    align-self: end;
+  }
 
-	h1 {
-		text-transform: uppercase;
-		font-size: 3.5rem;
-		line-height: 3.5rem;
-		font-weight: 800;
-		letter-spacing: -0.1rem;
-		margin: 0 0 0.5rem;
-	}
+  .main-column {
+    grid-area: main;
+  }
 
-	h2 {
-		font-size: 1.5rem;
-		line-height: 1.5rem;
-		font-weight: 700;
-		text-align: right;
-		margin: 0;
-	}
+  aside {
+    grid-area: aside;
+  }
 
-	:global(.section-title) {
-		font-size: 1.75rem;
-		line-height: 1.75rem;
-		font-weight: 700;
-		margin: 3rem 0 1rem;
-	}
+  .photo {
+    grid-area: photo;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 85% center;
+    border-radius: var(--radius);
+  }
 
-	@media (max-width: 750px) {
-		.header {
-			align-self: flex-end;
-		}
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
 
-		h1 {
-			width: 100%;
-			font-size: 2.5rem;
-			line-height: 3rem;
-			text-align: right;
-			margin: 0;
-		}
+  .collapsed {
+    display: none;
+  }
 
-		h2 {
-			margin: 0 0 1rem;
-		}
+  .toggle {
+    margin: var(--space-8) 0 0 var(--period-width);
+    padding: var(--space-2) var(--space-4);
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition);
+  }
 
-		:global(.section-title) {
-			font-size: 1.675rem;
-			line-height: 1.675rem;
-			margin: 1.5rem 0 0.5rem;
-		}
-	}
+  .toggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
 
-	@media print {
-		img {
-			width: 45%;
-		}
-	}
+  .skill-group + .skill-group {
+    margin-top: var(--space-6);
+  }
+
+  .skill-group-name {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+  }
+
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-accent-soft);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 750px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'photo'
+        'header'
+        'main'
+        'aside';
+    }
+
+    .photo {
+      width: var(--photo-size-mobile);
+      margin-bottom: var(--space-6);
+    }
+
+    .toggle {
+      margin-left: 0;
+    }
+  }
+
+  @media print {
+    .collapsed {
+      display: block;
+    }
+
+    .toggle {
+      display: none;
+    }
+  }
 </style>

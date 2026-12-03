@@ -1,38 +1,40 @@
-# create-svelte
+# dnlk.info
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/main/packages/create-svelte).
+Personal site of Taras Danyliuk: a home page and a resume, built with
+[SvelteKit](https://svelte.dev/docs/kit) (Svelte 5, Vite). Both pages are prerendered.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```bash
-# create a new project in the current directory
-npm create svelte@latest
-
-# create a new project in my-app
-npm create svelte@latest my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Commands
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+npm install
+npm run dev      # dev server on http://localhost:3003
+npm run build    # production build
+npm run preview  # serve the production build
+npm run check    # type-check
 ```
 
-## Building
+Deployment uses `@sveltejs/adapter-auto`, which picks the right adapter for the host
+(Vercel, Netlify, Cloudflare). Config lives in `vite.config.ts`; SvelteKit 3 no longer
+uses `svelte.config.js`.
 
-To create a production version of your app:
+## Where things live
 
-```bash
-npm run build
-```
+| To change...                                     | Edit                                     |
+| ------------------------------------------------ | ---------------------------------------- |
+| Resume content (jobs, projects, skills, contacts) | `src/lib/data/cv.js`                     |
+| Navigation and footer "fun projects" links       | `src/lib/data/site.js`                   |
+| Colors, fonts, sizes, spacing                    | `src/lib/styles/theme.css`               |
+| Base element styles                              | `src/lib/styles/global.css`              |
+| Home page                                        | `src/routes/+page.svelte`                |
+| Resume page layout and section order             | `src/routes/resume/+page.svelte`         |
+| Site header and footer                           | `src/lib/components/SiteHeader.svelte`, `SiteFooter.svelte` |
+| Resume name, summary and contacts block          | `src/lib/components/ResumeHeader.svelte` |
+| Experience and education timeline                | `src/lib/components/TimelineItem.svelte` |
+| Project entries                                  | `src/lib/components/ProjectItem.svelte`  |
+| Tag chips (technologies, skills)                 | `src/lib/components/Tags.svelte`         |
+| Contact icons                                    | `src/lib/components/Icon.svelte`         |
+| Fonts and `<head>` tags                          | `src/app.html`                           |
+| Favicon, robots.txt                              | `static/`                                |
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+Imports from `src/lib` use the `#lib/...` alias (defined in `package.json` `imports`).
+Components use the CSS variables from `theme.css`, so most of a design refresh happens there.
